@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Ajar: Berpikir Komputasional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- [ BAGIAN CSS: Desain & Animasi ] --- */
+        :root {
+            --primary-color: #007a7a; /* Teal */
+            --primary-dark: #004d4d;
+            --bg-light: #f4f7f6;
+            --bg-white: #ffffff;
+            --text-dark: #333;
+            --text-light: #555;
+            --border-color: #ddd;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- Navigasi --- */
+        nav {
+            background: var(--bg-white); border-bottom: 1px solid var(--border-color);
+            padding: 0 20px; height: 70px; display: flex; justify-content: center;
+            align-items: center; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        nav .nav-container { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 900px; }
+        nav .logo { font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary-dark); font-weight: 700; cursor: pointer; }
+        nav .nav-links { display: flex; gap: 15px; }
+        nav .nav-links a {
+            text-decoration: none; color: var(--text-light); font-family: var(--font-heading);
+            font-weight: 600; font-size: 0.9rem; cursor: pointer; padding: 8px 12px;
+            border-radius: 6px; transition: all 0.3s ease;
+        }
+        nav .nav-links a:hover { background-color: #e6f7f3; color: var(--primary-dark); }
+        nav .nav-links a.active-link { background-color: var(--primary-color); color: var(--bg-white); }
+
+        /* --- Kontainer & Halaman --- */
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page { display: none; animation: fadeInPage 0.5s ease-out; }
+        .page.active { display: block; }
+
+        /* --- [DIUBAH] Hero Section Halaman Home dengan Model 3D --- */
+        .home-hero {
+            display: flex;
+            flex-wrap: wrap; /* Agar responsif di HP */
+            align-items: center;
+            gap: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .hero-text {
+            flex: 1; /* Kolom Teks */
+            min-width: 300px;
+        }
+        .hero-text h1 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+        .hero-model {
+            flex: 1; /* Kolom Model 3D */
+            min-width: 300px;
+            height: 400px; /* Tinggi kontainer model */
+        }
+        .cta-button {
+            display: inline-block; background-color: var(--bg-white);
+            color: var(--primary-dark); border: none; padding: 12px 25px;
+            font-family: var(--font-heading); font-size: 1rem; border-radius: 8px;
+            cursor: pointer; text-decoration: none; font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover { background-color: var(--bg-light); transform: scale(1.03); }
+
+        /* --- [BARU] Styling untuk Sketchfab Embed --- */
+        .sketchfab-embed-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .sketchfab-embed-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px; /* Samakan dengan card */
+        }
+        /* Style ini untuk menimpa style default Sketchfab agar elegan */
+        .sketchfab-embed-wrapper p {
+            font-size: 11px !important; 
+            font-weight: normal !important;
+            margin: 5px 0 0 0 !important;
+            color: #ccc !important; /* Warna kredit agar tidak norak */
+            text-align: center;
+        }
+        .sketchfab-embed-wrapper p a {
+            color: #fff !important; /* Warna link agar terlihat */
+            font-weight: bold !important;
+            text-decoration: none;
+        }
+        .sketchfab-embed-wrapper p a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Konten Section --- */
+        .content-section {
+            background: var(--bg-white); margin-top: 30px; padding: 30px;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        .content-section h2 {
+            font-family: var(--font-heading); color: var(--primary-dark);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px; margin-bottom: 20px; font-size: 2rem;
+        }
+        
+        /* --- Sistem Tab --- */
+        .tab-navigation {
+            display: flex; border-bottom: 2px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+        .tab-link {
+            font-family: var(--font-heading); font-size: 1rem; padding: 10px 20px;
+            cursor: pointer; border: none; background: none; color: var(--text-light);
+            font-weight: 600; border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .tab-link:hover { color: var(--text-dark); }
+        .tab-link.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeInTab 0.4s ease; }
+        @keyframes fadeInTab { from { opacity: 0; } to { opacity: 1; } }
+        .tab-content h3 {
+            font-family: var(--font-heading); font-size: 1.4rem;
+            color: var(--primary-dark); margin-bottom: 15px;
+        }
+        .tab-content ul { margin-left: 20px; margin-bottom: 15px; }
+        .tab-content li { margin-bottom: 8px; }
+        .example-box {
+            font-style: italic; background: var(--bg-light); padding: 15px;
+            border-radius: 8px; margin-top: 15px;
+            border-left: 5px solid var(--primary-color);
+        }
+        .example-box strong { font-style: normal; }
+
+        /* --- Kuis & Motion --- */
+        .quiz-question { margin-bottom: 20px; }
+        .quiz-question p { font-weight: bold; font-size: 1.1rem; margin-bottom: 10px; }
+        .quiz-option { margin-bottom: 8px; cursor: pointer; padding: 5px; border-radius: 5px; transition: background-color 0.2s ease; }
+        .quiz-option label { cursor: pointer; }
+        .quiz-option:hover { background-color: #f0f0f0; }
+        .quiz-button {
+            background-color: var(--primary-color); color: white; border: none;
+            padding: 12px 25px; font-family: var(--font-heading); font-size: 1rem;
+            border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .quiz-button:hover { background-color: var(--primary-dark); transform: scale(1.02); }
+        .quiz-button:active, .cta-button:active, .tab-link:active, nav .nav-links a:active, nav .logo:active {
+            transform: scale(0.98); transition: transform 0.1s ease;
+        }
+        #quiz-result { margin-top: 20px; font-size: 1.2rem; font-weight: bold; padding: 15px; border-radius: 8px; display: none; }
+        #quiz-result.correct { background-color: #e6f7f3; color: var(--primary-dark); }
+        #quiz-result.incorrect { background-color: #fdeeee; color: #a94442; }
+
+        /* --- Footer --- */
+        footer { text-align: center; margin-top: 30px; padding: 20px; font-size: 0.9rem; color: #777; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('page-home', this)">Informatika SMP</div>
+            <div class="nav-links" id="nav-links">
+                <a href="javascript:void(0);" class="nav-link active-link" onclick="showPage('page-home', this)">Home</a>
+                <a href="javascript:void(0);" class="nav-link" onclick="showPage('page-dekomposisi', this)">Dekomposisi</a>
+                <a href="javascript:void(0);" class="nav-link" onclick="showPage('page-pola', this)">Pengenalan Pola</a>
+                <a href="javascript:void(0);" class="nav-link" onclick="showPage('page-abstraksi', this)">Abstraksi</a>
+                <a href="javascript:void(0);" class="nav-link" onclick="showPage('page-algoritma', this)">Algoritma</a>
+                <a href="javascript:void(0);" class="nav-link" onclick="showPage('page-kuis', this)">Kuis</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="page-home" class="page active">
+            
+            <div class="home-hero">
+                <div class="hero-text">
+                    <h1>Berpikir Komputasional</h1>
+                    <p>Cara Jitu Memecahkan Masalah Seperti Seorang Programmer</p>
+                    <a href="javascript:void(0);" class="cta-button" onclick="showPage('page-dekomposisi', document.querySelector('.nav-link[onclick*=\'page-dekomposisi\']'))">
+                        Mulai Belajar Sekarang &rarr;
+                    </a>
+                </div>
+                
+                <div class="hero-model">
+                    <div class="sketchfab-embed-wrapper"> 
+                        <iframe title="OTAK MANUSIA" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/6525d304f16f4884a471cc550c53a2ca/embed"> </iframe> 
+                        <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"> 
+                            <a href="https://sketchfab.com/3d-models/otak-manusia-6525d304f16f4884a471cc550c53a2ca?utm_medium=embed&utm_campaign=share-popup&utm_content=6525d304f16f4884a471cc550c53a2ca" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> OTAK MANUSIA </a> 
+                            by <a href="https://sketchfab.com/aqhsalrinara?utm_medium=embed&utm_campaign=share-popup&utm_content=6525d304f16f4884a471cc550c53a2ca" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;"> aqhsalrinara </a> 
+                            on <a href="https://sketchfab.com?utm_medium=embed&utm_campaign=share-popup&utm_content=6525d304f16f4884a471cc550c53a2ca" target="_blank" rel="nofollow" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <section class="content-section">
+                <h2>Selamat Datang di Modul Interaktif!</h2>
+                <p>
+                    <strong>Berpikir Komputasional (Computational Thinking)</strong> adalah cara kita (manusia) untuk memecahkan masalah yang rumit menjadi sederhana. Ini adalah kemampuan dasar yang penting di era digital, sama pentingnya seperti membaca dan menulis.
+                </p>
+                <br>
+                <p>
+                    Tujuannya adalah agar kita bisa menemukan solusi yang **efektif**, **efisien**, dan **sistematis** untuk berbagai masalah. Modul ini akan memandu Anda memahami 4 pilar utamanya.
+                </p>
+                <p>
+                    Gunakan menu navigasi di atas untuk berpindah halaman.
+                </p>
+            </section>
+        </div>
+
+        <div id="page-dekomposisi" class="page">
+            <section class="content-section">
+                <h2>1. Dekomposisi</h2>
+                
+                <div class="tab-navigation">
+                    <button class="tab-link active" onclick="showTab('dekom', 'definisi', this)">Definisi & Konsep</button>
+                    <button class="tab-link" onclick="showTab('dekom', 'contoh', this)">Contoh</button>
+                    <button class="tab-link" onclick="showTab('dekom', 'studi-kasus', this)">Studi Kasus</button>
+                </div>
+
+                <div id="dekom-definisi" class="tab-content active">
+                    <h3>Apa itu Dekomposisi?</h3>
+                    <p>Dekomposisi adalah proses **memecah masalah besar** yang kompleks menjadi bagian-bagian yang lebih kecil, lebih sederhana, dan lebih mudah dikelola.</p>
+                    <br>
+                    <p>Tujuannya adalah:</p>
+                    <ul>
+                        <li>Membuat masalah yang menakutkan jadi terasa lebih mudah.</li>
+                        <li>Memungkinkan kita fokus pada satu bagian kecil pada satu waktu.</li>
+                        <li>Memudahkan pembagian tugas jika bekerja dalam tim.</li>
+                    </ul>
+                    <p>Ini adalah langkah pertama dan paling fundamental dalam berpikir komputasional.</p>
+                </div>
+                
+                <div id="dekom-contoh" class="tab-content">
+                    <h3>Contoh Sehari-hari</h3>
+                    <div class="example-box">
+                        <strong>Masalah:</strong> Membersihkan seluruh rumah yang berantakan.<br>
+                        <strong>Dekomposisi:</strong>
+                        <ol>
+                            <li>Membersihkan Kamar Tidur</li>
+                            <li>Membersihkan Ruang Tamu</li>
+                            <li>Membersihkan Dapur</li>
+                            <li>Membersihkan Kamar Mandi</li>
+                        </ol>
+                    </div>
+                    <div class="example-box">
+                        <strong>Masalah:</strong> Membuat sepeda.<br>
+                        <strong>Dekomposisi:</strong>
+                        <ol>
+                            <li>Membuat rangka (frame)</li>
+                            <li>Membuat sistem roda (ban, pelek)</li>
+                            <li>Membuat sistem kemudi (setang)</li>
+                            <li>Membuat sistem penggerak (pedal, rantai, gir)</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div id="dekom-studi-kasus" class="tab-content">
+                    <h3>Studi Kasus: Membuat Game Sederhana</h3>
+                    <p>Bayangkan kamu ditugaskan membuat game "Space Invaders" sederhana.</p>
+                    <p>Menggunakan **dekomposisi**, kamu akan memecah tugas besar ini menjadi:</p>
+                    <ul>
+                        <li>Membuat pesawat pemain (agar bisa bergerak ke kiri dan kanan).</li>
+                        <li>Membuat sistem tembakan (agar pemain bisa menembak laser).</li>
+                        <li>Membuat musuh (agar bisa bergerak turun perlahan).</li>
+                        <li>Membuat sistem skor (mencatat poin saat musuh hancur).</li>
+                        <li>Membuat logika "Game Over" (saat musuh mencapai bawah).</li>
+                    </ul>
+                    <p>Setiap bagian ini bisa dikerjakan satu per satu.</p>
+                </div>
+                
+            </section>
+        </div>
+
+        <div id="page-pola" class="page">
+            <section class="content-section">
+                <h2>2. Pengenalan Pola</h2>
+
+                <div class="tab-navigation">
+                    <button class="tab-link active" onclick="showTab('pola', 'definisi', this)">Definisi & Konsep</button>
+                    <button class="tab-link" onclick="showTab('pola', 'contoh', this)">Contoh</button>
+                    <button class="tab-link" onclick="showTab('pola', 'studi-kasus', this)">Studi Kasus</button>
+                </div>
+
+                <div id="pola-definisi" class="tab-content active">
+                    <h3>Apa itu Pengenalan Pola?</h3>
+                    <p>Pengenalan Pola (Pattern Recognition) adalah kemampuan untuk **mencari kesamaan**, tren, atau pola yang berulang di antara masalah-masalah kecil (hasil dekomposisi).</p>
+                    <br>
+                    <p>Tujuannya adalah:</p>
+                    <ul>
+                        <li>Menjadikan solusi lebih efisien. Jika polanya sama, solusinya bisa sama.</li>
+                        <li>Membuat prediksi. Jika kita tahu polanya, kita bisa menebak apa yang akan terjadi selanjutnya.</li>
+                        <li>Melakukan generalisasi untuk membuat aturan.</li>
+                    </ul>
+                </div>
+                
+                <div id="pola-contoh" class="tab-content">
+                    <h3>Contoh Sehari-hari</h3>
+                    <div class="example-box">
+                        <strong>Pola:</strong> Lampu lalu lintas.<br>
+                        <strong>Pengenalan Pola:</strong> Kita mengenali pola urutan "Merah -> Kuning -> Hijau -> Kuning -> Merah". Kita tidak perlu bingung setiap kali melihat lampu, karena kita tahu polanya dan bisa memprediksi warna selanjutnya.
+                    </div>
+                    <div class="example-box">
+                        <strong>Pola:</strong> Musik.<br>
+                        <strong>Pengenalan Pola:</strong> Lagu sering memiliki pola "Verse - Chorus - Verse - Chorus". Kita mengenali bagian "Chorus" (Reff) karena polanya berulang.
+                    </div>
+                </div>
+                
+                <div id="pola-studi-kasus" class="tab-content">
+                    <h3>Studi Kasus: Menganalisis Cuaca</h3>
+                    <p>Seorang ahli cuaca tidak hanya melihat langit hari ini. Mereka melihat data berhari-hari dan mencari pola.</p>
+                    <p>Mereka mungkin menemukan **pola**:</p>
+                    <ul>
+                        <li>"Setiap kali awan gelap (Cumulonimbus) muncul..."</li>
+                        <li>"...dan angin bertiup kencang dari Barat..."</li>
+                        <li>"...maka 90% kemungkinan akan terjadi hujan badai dalam 1 jam."</li>
+                    </ul>
+                    <p>Dengan mengenali pola ini, mereka bisa membuat prediksi (solusi) yang akurat.</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-abstraksi" class="page">
+            <section class="content-section">
+                <h2>3. Abstraksi</h2>
+                
+                <div class="tab-navigation">
+                    <button class="tab-link active" onclick="showTab('abs', 'definisi', this)">Definisi & Konsep</button>
+                    <button class="tab-link" onclick="showTab('abs', 'contoh', this)">Contoh</button>
+                    <button class="tab-link" onclick="showTab('abs', 'studi-kasus', this)">Studi Kasus</button>
+                </div>
+
+                <div id="abs-definisi" class="tab-content active">
+                    <h3>Apa itu Abstraksi?</h3>
+                    <p>Abstraksi adalah proses **memfilter** atau mengabaikan detail-detail yang tidak relevan (tidak penting) dan **fokus hanya pada informasi yang penting** (esensi) untuk menyelesaikan masalah.</p>
+                    <br>
+                    <p>Tujuannya adalah:</p>
+                    <ul>
+                        <li>Menyederhanakan masalah yang kompleks.</li>
+                        <li>Menghindari kerumitan yang tidak perlu.</li>
+                        <li>Membuat solusi yang bersifat umum (general) dan bisa dipakai di banyak tempat.</li>
+                    </ul>
+                </div>
+                
+                <div id="abs-contoh" class="tab-content">
+                    <h3>Contoh Sehari-hari</h3>
+                    <div class="example-box">
+                        <strong>Masalah:</strong> Menggunakan Google Maps untuk ke suatu tempat.<br>
+                        <strong>Abstraksi:</strong> Peta adalah bentuk abstraksi. Ia hanya menunjukkan informasi penting (jalan, nama tempat, jalur) dan mengabaikan detail tidak penting (warna setiap rumah, jenis pohon di pinggir jalan, ada berapa batu kerikil).
+                    </div>
+                    <div class="example-box">
+                        <strong>Masalah:</strong> Mengirim E-mail.<br>
+                        <strong>Abstraksi:</strong> Kita hanya perlu tahu tombol "To:", "Subject:", "Body:", dan "Send". Kita tidak perlu tahu (mengabaikan) detail rumit tentang bagaimana server SMTP bekerja, bagaimana data dipecah jadi paket, atau di mana lokasi server Google.
+                    </div>
+                </div>
+                
+                <div id="abs-studi-kasus" class="tab-content">
+                    <h3>Studi Kasus: Dashboard Mobil</h3>
+                    <p>Dashboard mobil adalah contoh abstraksi yang brilian.</p>
+                    <p>Mesin mobil memiliki ribuan proses rumit yang terjadi setiap detik (pembakaran, perputaran piston, pendinginan cairan, dll). Jika semua info itu ditampilkan, pengemudi akan bingung.</p>
+                    <p>Abstraksi **menyembunyikan** semua kerumitan itu dan **hanya menampilkan informasi penting** yang dibutuhkan pengemudi:</p>
+                    <ul>
+                        <li>Indikator Kecepatan (Speedometer)</li>
+                        <li>Indikator Bensin</li>
+                        <li>Indikator Suhu Mesin</li>
+                    </ul>
+                    <p>Itulah esensi yang dibutuhkan, sisanya diabstraksi (disembunyikan).</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-algoritma" class="page">
+            <section class="content-section">
+                <h2>4. Algoritma</h2>
+                
+                <div class="tab-navigation">
+                    <button class="tab-link active" onclick="showTab('algo', 'definisi', this)">Definisi & Konsep</button>
+                    <button class="tab-link" onclick="showTab('algo', 'contoh', this)">Contoh</button>
+                    <button class="tab-link" onclick="showTab('algo', 'studi-kasus', this)">Studi Kasus</button>
+                </div>
+
+                <div id="algo-definisi" class="tab-content active">
+                    <h3>Apa itu Algoritma?</h3>
+                    <p>Algoritma adalah pilar terakhir. Ini adalah proses merancang **serangkaian langkah-langkah (instruksi) yang urut, logis, dan sistematis** untuk menyelesaikan masalah.</p>
+                    <br>
+                    <p>Sebuah algoritma yang baik harus:</p>
+                    <ul>
+                        <li>**Jelas (Unambiguous):** Tidak boleh ada instruksi yang membingungkan atau bermakna ganda.</li>
+                        <li>**Terbatas (Finite):** Harus selesai setelah sejumlah langkah (tidak boleh *infinite loop*).</li>
+                        <li>**Urut:** Langkah-langkahnya harus dalam urutan yang benar.</li>
+                        <li>**Menyelesaikan masalah:** Harus menghasilkan output yang benar.</li>
+                    </ul>
+                </div>
+                
+                <div id="algo-contoh" class="tab-content">
+                    <h3>Contoh Sehari-hari</h3>
+                    <div class="example-box">
+                        <strong>Masalah:</strong> Membuat secangkir teh celup manis.<br>
+                        <strong>Algoritma:</strong>
+                        <ol>
+                            <li>Ambil cangkir.</li>
+                            <li>Masukkan 1 kantong teh celup.</li>
+                            <li>Tuang air panas hingga 3/4 cangkir.</li>
+                            <li>Tunggu 2 menit.</li>
+                            <li>Keluarkan kantong teh.</li>
+                            <li>Masukkan 2 sendok gula.</li>
+                            <li>Aduk hingga rata.</li>
+                            <li>Teh siap diminum.</li>
+                        </ol>
+                        (Jika urutannya diubah, misal aduk dulu baru tuang air, hasilnya gagal).
+                    </div>
+                </div>
+                
+                <div id="algo-studi-kasus" class="tab-content">
+                    <h3>Studi Kasus: Mesin Pencari Google</h3>
+                    <p>Saat kamu mencari sesuatu di Google, di baliknya ada algoritma yang sangat kompleks.</p>
+                    <p>Secara sederhana, algoritmanya mungkin seperti ini:</p>
+                    <ol>
+                        <li><strong>Input:</strong> Menerima kata kunci (keyword) dari kamu.</li>
+                        <li><strong>Proses 1:</strong> Mencari di databasenya (hasil *crawling*) semua web yang mengandung kata kunci itu.</li>
+                        <li><strong>ProSES 2:</strong> Memberi peringkat (Ranking) pada web tersebut berdasarkan ratusan faktor (populer, relevan, terpercaya, dll). Ini adalah bagian algoritma utamanya (PageRank).</li>
+                        <li><strong>Output:</strong> Menampilkan 10 hasil teratas yang paling relevan untukmu.</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+        
+        <div id="page-kuis" class="page">
+            <section class="content-section">
+                <h2>Kuis Singkat: Uji Pemahaman!</h2>
+                <p>Kamu telah mempelajari 4 pilar. Sekarang, uji pemahamanmu dengan 10 soal ini!</p>
+                <br>
+                
+                <form id="quiz-form">
+                    
+                    <div class="quiz-question">
+                        <p>1. Membagi tugas besar "Membuat Presentasi" menjadi "Cari Materi", "Buat Slide", dan "Latihan" adalah contoh...</p>
+                        <div class="quiz-option"><input type="radio" id="q1_a" name="q1" value="a"><label for="q1_a"> a. Abstraksi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q1_b" name="q1" value="b"><label for="q1_b"> b. Dekomposisi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q1_c" name="q1" value="c"><label for="q1_c"> c. Algoritma</label></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>2. Resep masakan yang berisi langkah-langkah urut dari awal sampai akhir adalah contoh terbaik dari...</p>
+                        <div class="quiz-option"><input type="radio" id="q2_a" name="q2" value="a"><label for="q2_a"> a. Algoritma</label></div>
+                        <div class="quiz-option"><input type="radio" id="q2_b" name="q2" value="b"><label for="q2_b"> b. Pengenalan Pola</label></div>
+                        <div class="quiz-option"><input type="radio" id="q2_c" name="q2" value="c"><label for="q2_c"> c. Abstraksi</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>3. Mengabaikan detail merek mobil, warna cat, dan jenis jok saat belajar mengemudi, dan hanya fokus pada setir, gas, dan rem, disebut...</p>
+                        <div class="quiz-option"><input type="radio" id="q3_a" name="q3" value="a"><label for="q3_a"> a. Dekomposisi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q3_b" name="q3" value="b"><label for="q3_b"> b. Pengenalan Pola</label></div>
+                        <div class="quiz-option"><input type="radio" id="q3_c" name="q3" value="c"><label for="q3_c"> c. Abstraksi</label></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>4. Kamu memperhatikan bahwa setiap kali kamu menyiram tanaman A, B, dan C dengan cara yang sama, semuanya tumbuh subur. Kamu menyimpulkan bahwa semua tanaman itu butuh perlakuan yang sama. Ini adalah...</p>
+                        <div class="quiz-option"><input type="radio" id="q4_a" name="q4" value="a"><label for="q4_a"> a. Algoritma</label></div>
+                        <div class="quiz-option"><input type="radio" id="q4_b" name="q4" value="b"><label for="q4_b"> b. Abstraksi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q4_c" name="q4" value="c"><label for="q4_c"> c. Pengenalan Pola</label></div>
+                    </div>
+
+                    <div class="quiz-question">
+                        <p>5. Seseorang memberimu instruksi "Cara pergi ke rumahku: belok kanan, lurus, belok kiri, lurus". Instruksi ini adalah...</p>
+                        <div class="quiz-option"><input type="radio" id="q5_a" name="q5" value="a"><label for="q5_a"> a. Algoritma</label></div>
+                        <div class="quiz-option"><input type="radio" id="q5_b" name="q5" value="b"><label for="q5_b"> b. Dekomposisi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q5_c" name="q5" value="c"><label for="q5_c"> c. Abstraksi</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>6. Tombol "Play" (▶) di YouTube, Spotify, dan pemutar musik lainnya punya fungsi yang sama, yaitu memulai video/audio. Kita langsung paham fungsinya tanpa peduli cara kerja di baliknya. Ini adalah contoh...</p>
+                        <div class="quiz-option"><input type="radio" id="q6_a" name="q6" value="a"><label for="q6_a"> a. Abstraksi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q6_b" name="q6" value="b"><label for="q6_b"> b. Dekomposisi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q6_c" name="q6" value="c"><label for="q6_c"> c. Pengenalan Pola</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>7. Seorang arsitek merancang sebuah rumah dengan memikirkannya per bagian: "Desain Pondasi", "Desain Ruang Tamu", "Desain Atap", "Desain Jaringan Listrik". Teknik yang dipakai arsitek ini adalah...</p>
+                        <div class="quiz-option"><input type="radio" id="q7_a" name="q7" value="a"><label for="q7_a"> a. Pengenalan Pola</label></div>
+                        <div class="quiz-option"><input type="radio" id="q7_b" name="q7" value="b"><label for="q7_b"> b. Algoritma</label></div>
+                        <div class="quiz-option"><input type="radio" id="q7_c" name="q7" value="c"><label for="q7_c"> c. Dekomposisi</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>8. Kamu sadar bahwa setiap hari Senin pagi, jalanan di depan sekolahmu *selalu* macet. Kesadaranmu akan kebiasaan yang berulang ini adalah...</p>
+                        <div class="quiz-option"><input type="radio" id="q8_a" name="q8" value="a"><label for="q8_a"> a. Abstraksi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q8_b" name="q8" value="b"><label for="q8_b"> b. Pengenalan Pola</label></div>
+                        <div class="quiz-option"><input type="radio" id="q8_c" name="q8" value="c"><label for="q8_c"> c. Dekomposisi</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>9. Jika resep adalah Algoritma, maka daftar bahan-bahan (sebelum dimasak) adalah contoh...</p>
+                        <div class="quiz-option"><input type="radio" id="q9_a" name="q9" value="a"><label for="q9_a"> a. Abstraksi</label></div>
+                        <div class="quiz-option"><input type="radio" id="q9_b" name="q9" value="b"><label for="q9_b"> b. Dekomposisi (dari masalah "Membuat Kue")</label></div>
+                        <div class="quiz-option"><input type="radio" id="q9_c" name="q9" value="c"><label for="q9_c"> c. Pengenalan Pola</label></div>
+                    </div>
+                    
+                    <div class="quiz-question">
+                        <p>10. Apa tujuan utama dari Algoritma?</p>
+                        <div class="quiz-option"><input type="radio" id="q10_a" name="q10" value="a"><label for="q10_a"> a. Memberikan serangkaian instruksi yang jelas & urut untuk menyelesaikan masalah.</label></div>
+                        <div class="quiz-option"><input type="radio" id="q10_b" name="q10" value="b"><label for="q10_b"> b. Memecah masalah besar menjadi kecil.</label></div>
+                        <div class="quiz-option"><input type="radio" id="q10_c" name="q10" value="c"><label for="q10_c"> c. Mengabaikan detail yang tidak penting.</label></div>
+                    </div>
+
+                    <button type="button" class="quiz-button" onclick="cekJawaban()">
+                        Cek 10 Jawabanku
+                    </button>
+                    
+                    <div id="quiz-result"></div>
+                </form>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Modul Ajar Interaktif © 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- FUNGSI NAVIGASI HALAMAN UTAMA ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+
+        function showPage(pageId, clickedLink) {
+            pages.forEach(page => page.classList.remove('active'));
+            navLinks.forEach(link => link.classList.remove('active-link'));
+            document.getElementById(pageId).classList.add('active');
+            if (clickedLink) {
+                clickedLink.classList.add('active-link');
+            }
+        }
+
+        // --- FUNGSI NAVIGASI SUB-HALAMAN (TAB) ---
+        function showTab(pagePrefix, tabId, clickedTab) {
+            const tabContents = document.querySelectorAll(`#page-${pagePrefix} .tab-content`);
+            tabContents.forEach(content => content.classList.remove('active'));
+            const tabLinks = document.querySelectorAll(`#page-${pagePrefix} .tab-link`);
+            tabLinks.forEach(link => link.classList.remove('active'));
+            document.getElementById(`${pagePrefix}-${tabId}`).classList.add('active');
+            clickedTab.classList.add('active');
+        }
+
+        // --- FUNGSI KUIS (10 Soal) ---
+        function cekJawaban() {
+            const jawabanBenar = {
+                q1: 'b', q2: 'a', q3: 'c', q4: 'c', q5: 'a',
+                q6: 'a', q7: 'c', q8: 'b', q9: 'b', q10: 'a'
+            };
+            let skor = 0;
+            const totalPertanyaan = 10;
+            const form = document.getElementById('quiz-form');
+            const hasilElemen = document.getElementById('quiz-result');
+            
+            for (let i = 1; i <= totalPertanyaan; i++) {
+                let namaPertanyaan = 'q' + i;
+                let jawabanPilihan = form.elements[namaPertanyaan].value;
+                if (jawabanPilihan === jawabanBenar[namaPertanyaan]) {
+                    skor++;
+                }
+            }
+            
+            hasilElemen.style.display = 'block';
+            if (skor === totalPertanyaan) {
+                hasilElemen.textContent = 'Luar Biasa! Kamu benar semua (' + skor + '/' + totalPertanyaan + '). Pemahamanmu sempurna!';
+                hasilElemen.className = 'correct';
+            } else if (skor >= 7) {
+                hasilElemen.textContent = 'Bagus! Kamu benar ' + skor + ' dari ' + totalPertanyaan + '. Kamu sudah paham konsep utamanya.';
+                hasilElemen.className = 'correct';
+            } else if (skor >= 1) {
+                hasilElemen.textContent = 'Cukup. Kamu benar ' + skor + ' dari ' + totalPertanyaan + '. Coba baca ulang materinya, ya.';
+                hasilElemen.className = 'correct';
+            } else {
+                hasilElemen.textContent = 'Oops, jawabanmu masih salah semua (' + skor + '/' + totalPertanyaan + '). Yuk, dibaca ulang materinya!';
+                hasilElemen.className = 'incorrect';
+            }
+        }
+    </script>
+
+</body>
+</html>
